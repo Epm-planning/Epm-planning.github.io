@@ -499,12 +499,6 @@ function trk(){
  // notes
  const seen=new Set(),notes=NOTE.map(k=>[k,f[k]]).filter(([,v])=>v&&!seen.has(v)&&seen.add(v));
  if(notes.length)h+=`<section class="tc"><div class="tch"><h3>الملاحظات</h3></div>${notes.map(([k,v])=>`<div class="nt"><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</section>`;
- // log grouped
- const G=[];for(const x of o.log){const k=x.t+'|'+x.k+'|'+x.code;let e=G.find(z=>z.key===k);if(!e){e={key:k,t:x.t,day:x.day,k:x.k,code:x.code,ch:[],note:''};G.push(e)}if(x.fld)e.ch.push(x);if(x.note&&!e.note)e.note=x.note}
- G.sort((a,b)=>(a.t<b.t)-(a.t>b.t));
- const tm=t=>{const[dd,hm]=(t||'').split(' ');if(!hm)return fdl(dd);const[H,M]=hm.split(':').map(Number);return `${fdl(dd)} · ${H%12||12}:${String(M).padStart(2,'0')} ${H<12?'ص':'م'}`};
- const val=v=>v===''?'—':esc(fv(v));
- h+=`<section class="tc"><div class="tch"><h3>سجل الحركات</h3><span class="cnt">${G.length?`${G.length} حركة · الأحدث فوق`:'مفيش حركات'}</span></div>${G.length?`<ul class="lgx">${G.map(e=>`<li><div class="lh1"><span class="lk">${esc(e.k)}${e.code?` <span class="wo">${esc(e.code)}</span>`:''}</span><span class="lt">${tm(e.t)}${e.day&&e.day!==e.t.slice(0,10)?` · يوم الحركة ${fd(e.day)}`:''}</span></div>${e.ch.length?`<div class="lc2">${e.ch.map(c=>`<span><i>${esc(c.fld)}:</i> ${c.old!==''?`<bdi>${val(c.old)}</bdi> ← `:''}<b><bdi>${val(c.new)}</bdi></b></span>`).join('')}</div>`:''}${e.note?`<div class="ln">${esc(e.note)}</div>`:''}</li>`).join('')}</ul><div class="jnote" style="padding:0 18px 14px">السجل بدأ يتسجل من 21/12.</div>`:''}</section>`;
  $('trk').innerHTML=h;
 }
 
