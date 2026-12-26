@@ -163,6 +163,35 @@ header.hero{position:relative;overflow:hidden;background:linear-gradient(to left
 .eyebrow{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.3px}
 .hero h1{font-size:36px;line-height:1.25;margin:2px 0 4px}
 .ht p{margin:0;font-size:15px;color:var(--mut);max-width:620px}
+.two{align-items:start}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(35,36,42,.05)}
+.tch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(#FFFFFF,#FBFAF7)}
+.tch h3{margin:0;font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
+.tch h3::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--acc)}
+.tch.r h3::before{background:var(--red)}
+.cnt{font-size:12px;color:var(--mut);font-weight:600;background:var(--soft);border-radius:999px;padding:2px 12px;white-space:nowrap}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+.dt th{background:#F7F6F2;color:var(--mut);font-size:11.5px;font-weight:600;text-align:right;padding:8px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt td{padding:10px 14px;border-bottom:1px solid #F0EEE9;vertical-align:middle}
+.dt tbody tr:last-child td{border-bottom:0}
+.dt th.c,.dt td.c{text-align:center}
+.dt tr.row{cursor:pointer;transition:background .15s}
+.dt tr.row:hover td{background:#FBFAF6}
+.dt tr.row:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.dt tr.sub td{background:#FCFBF8;font-size:12px;font-weight:700;color:var(--acc);padding:7px 14px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.dt tr.sub.r td{color:var(--red);background:#FFFBFA}
+.dt tr.sub.g td{color:var(--mut)}
+.dt tbody tr:first-child.sub td{border-top:0}
+.dt .who{font-size:13.5px}.dt .prj{font-size:12px;color:var(--mut)}
+.dt .wo{font-size:11px;margin-top:1px;display:inline-block}
+.dt .dd{white-space:nowrap;font-weight:600;color:var(--ink)}
+.dt .dd small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.dt .q{font-size:15px;font-weight:700;color:var(--ink)}
+.dt .q small{display:block;font-size:10.5px;font-weight:500;color:var(--mut)}
+.dt td.empty{color:var(--mut);text-align:center;padding:18px}
+.dpt{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--body);direction:ltr}
+.dpt i{width:7px;height:7px;border-radius:50%;background:#55606E}
+.dpt.s i{background:var(--acc)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -186,12 +215,12 @@ header.hero{position:relative;overflow:hidden;background:linear-gradient(to left
    <div class="card"><h2>الأوامر الجارية حسب المرحلة <small>بترتيب مراحل التنفيذ</small></h2><div class="stg" id="stg"></div><div class="strip" id="strip"></div></div>
   </section>
   <section class="two">
-   <div class="card"><h2>الأوامر المتأخرة</h2><div id="late"></div></div>
-   <div class="card"><h2>التسليمات القادمة <small id="nextNote"></small></h2><div id="next"></div></div>
+   <div class="tc"><div class="tch r"><h3>الأوامر المتأخرة</h3><span class="cnt" id="lateCnt"></span></div><div id="late"></div></div>
+   <div class="tc"><div class="tch"><h3>التسليمات القادمة</h3><span class="cnt" id="nextNote"></span></div><div id="next"></div></div>
   </section>
   <section class="two">
-   <div class="card"><h2>أحدث الأوامر <small>آخر ما نزل للتنفيذ</small></h2><div id="newest"></div></div>
-   <div class="card"><h2>آخر التسليمات</h2><div id="delivered"></div></div>
+   <div class="tc"><div class="tch"><h3>أحدث الأوامر</h3><span class="cnt">آخر ما نزل للتنفيذ</span></div><div id="newest"></div></div>
+   <div class="tc"><div class="tch"><h3>آخر التسليمات</h3><span class="cnt">آخر ما اتسلم للعميل</span></div><div id="delivered"></div></div>
   </section>
  </div>
  <div id="v-plan" hidden>
@@ -331,22 +360,31 @@ function render(){
  const S=[['متأخرة عن الخطة',plan.filter(r=>r.pstate==='متأخر عن الخطة').length,1],['نواقص مفتوحة',v('short_open'),1],['طلبات صاج مفتوحة',v('sheet_open')+(sn.length===2?` (مجلفن ${sn[0]} · مدهون ${sn[1]})`:''),0]];
  $('strip').innerHTML=(dept==='all'?S:S.slice(0,1)).map(([l,n,r])=>`<span class="${r&&parseInt(n)>0?'r':''}">${l}<b>${esc(n)}</b></span>`).join('');
  const LF=PL.filter(r=>!r.ae).sort((x,y)=>(x.due>y.due)-(x.due<y.due)),LD=D.late.filter(r=>!(r.dp>0)&&inD(r));
- const nF=Math.min(LF.length,6),nD=Math.max(0,Math.min(LD.length,6-nF));
- let lh=`<div class="day" style="color:var(--red)">متأخرة في الانتهاء · ${lf}</div>`;
- lh+=nF?LF.slice(0,nF).map(r=>`<div class="it" data-wo="${esc(r.wo)}" tabindex="0"><div>${who(r,tagS(r.stage)+tagD(r))}</div><span class="pill r">${Math.max(1,r.dp||0)} يوم<small>تأخير</small></span></div>`).join(''):'<div class="empty">لا يوجد</div>';
- lh+=`<div class="day" style="color:var(--mut);padding-top:16px">متأخرة في التسليم · ${ld}${ld>nD&&nD?` <span style="font-weight:500">(أقدم ${nD})</span>`:''}</div>`;
- lh+=nD?LD.slice(0,nD).map(r=>`<div class="it" data-wo="${esc(r.wo)}" tabindex="0"><div>${who(r,tagS(r.stage)+tagD(r))}</div><span class="pill g">${r.dc>0?r.dc:0} يوم<small>مستني الاستلام</small></span></div>`).join(''):'<div class="empty">لا يوجد</div>';
- $('late').innerHTML=lh;
+ const all=dept==='all';
+ const W=r=>`<div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<span class="wo">${esc(r.wo)}</span>`;
+ const DP=r=>all?`<td>${r.dept?`<span class="dpt${r.dept==='Steel'?' s':''}"><i></i>${esc(r.dept)}</span>`:'—'}</td>`:'';
+ const ST=r=>`<td>${r.stage?`<span class="tag st">${esc(r.stage)}</span>`:'—'}</td>`;
+ const DD=s=>{const d=P(s);return d?`<span class="dd">${d.getDate()}/${d.getMonth()+1}<small>${DN[d.getDay()]}</small></span>`:'—'};
+ const Q=n=>`<span class="q">${esc(n??'—')}<small>لوحة</small></span>`;
+ const TR=(r,cells)=>`<tr class="row" data-wo="${esc(r.wo)}" tabindex="0"><td>${W(r)}</td>${cells}</tr>`;
+ const TB=(heads,body,n)=>`<table class="dt"><thead><tr>${heads.filter(Boolean).map(x=>`<th class="${x[1]||''}">${x[0]}</th>`).join('')}</tr></thead><tbody>${body||`<tr><td class="empty" colspan="${n}">لا يوجد</td></tr>`}</tbody></table>`;
+ const HD=all?['القسم']:null;
+ const nF=Math.min(LF.length,6),nD=Math.max(0,Math.min(LD.length,6-nF)),nc=all?5:4;
+ $('lateCnt').textContent=`${am(lf+ld)}`;
+ let lb=`<tr class="sub r"><td colspan="${nc}">متأخرة في الانتهاء · ${lf}</td></tr>`;
+ lb+=nF?LF.slice(0,nF).map(r=>TR(r,ST(r)+DP(r)+`<td class="c">${DD(r.due)}</td><td class="c"><span class="pill r">${Math.max(1,r.dp||0)} يوم<small>تأخير</small></span></td>`)).join(''):`<tr><td class="empty" colspan="${nc}">لا يوجد</td></tr>`;
+ lb+=`<tr class="sub g"><td colspan="${nc}">متأخرة في التسليم · ${ld}${ld>nD&&nD?` (أقدم ${nD})`:''}</td></tr>`;
+ lb+=nD?LD.slice(0,nD).map(r=>TR(r,ST(r)+DP(r)+`<td class="c">${DD(r.due)}</td><td class="c"><span class="pill g">${r.dc>0?r.dc:0} يوم<small>مستني الاستلام</small></span></td>`)).join(''):`<tr><td class="empty" colspan="${nc}">لا يوجد</td></tr>`;
+ $('late').innerHTML=TB([['العميل / المشروع'],['المرحلة'],HD,['موعد التسليم','c'],['المدة','c']],lb,nc);
  const X=D.next7.filter(inD).slice(0,7);
- $('nextNote').textContent=B.due7>X.length?`أقرب ${X.length} من ${B.due7}`:'';
- let h='',last='';
- for(const r of X){const k=r.due||'';if(k!==last){h+=`<div class="day">${esc(fdl(r.due))}</div>`;last=k}
-  h+=`<div class="it" data-wo="${esc(r.wo)}" tabindex="0"><div>${who(r,tagS(r.stage)+tagD(r))}</div><span class="side-v"><b>${esc(r.qty)}</b>لوحة</span></div>`}
- $('next').innerHTML=X.length?h:'<div class="empty">لا توجد تسليمات خلال الأسبوع</div>';
+ $('nextNote').textContent=B.due7>X.length?`أقرب ${X.length} من ${B.due7}`:`${am(B.due7)} خلال 7 أيام`;
+ let nb='',last='';const nn=all?4:3;
+ for(const r of X){const k=r.due||'';if(k!==last){nb+=`<tr class="sub"><td colspan="${nn}">${esc(fdl(r.due))}</td></tr>`;last=k}nb+=TR(r,ST(r)+DP(r)+`<td class="c">${Q(r.qty)}</td>`)}
+ $('next').innerHTML=TB([['العميل / المشروع'],['المرحلة'],HD,['العدد','c']],nb,nn);
  const NW=(D.newest||[]).filter(inD);
- $('newest').innerHTML=NW.length?NW.map(r=>`<div class="it" data-wo="${esc(r.wo)}" tabindex="0"><div>${who(r,tagS(r.stage)+tagD(r))}</div><span class="side-v"><b>${esc(fd(r.date))}</b>${esc(r.qty)} لوحة</span></div>`).join(''):'<div class="empty">لا يوجد</div>';
+ $('newest').innerHTML=TB([['العميل / المشروع'],['المرحلة'],HD,['العدد','c'],['تاريخ الأمر','c']],NW.map(r=>TR(r,ST(r)+DP(r)+`<td class="c">${Q(r.qty)}</td><td class="c">${DD(r.date)}</td>`)).join(''),all?5:4);
  const DV=(D.delivered||[]).filter(inD);
- $('delivered').innerHTML=DV.length?DV.map(r=>`<div class="it" data-wo="${esc(r.wo)}" tabindex="0"><div>${who(r,tagD(r))}</div><span class="side-v"><b>${esc(fd(r.dlv))}</b>${esc(r.qty)} لوحة</span></div>`).join(''):'<div class="empty">لا يوجد</div>';
+ $('delivered').innerHTML=TB([['العميل / المشروع'],HD,['العدد','c'],['تاريخ التسليم','c']],DV.map(r=>TR(r,DP(r)+`<td class="c">${Q(r.qty)}</td><td class="c">${DD(r.dlv)}</td>`)).join(''),all?4:3);
  gantt(plan,A);
 }
 
