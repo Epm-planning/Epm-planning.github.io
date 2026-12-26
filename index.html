@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متابعة الشغل - EPM</title>
+<meta name="claude:search" content="ملخص تنفيذي لموقف الإنتاج في مصنع اللوحات لصاحب الشركة: الأوامر الجارية والمتأخرة والتسليمات، التزام مواعيد التسليم، الأوامر حسب المرحلة، الأوامر المتأخرة والتسليمات القادمة باسم العميل والمشروع، وخطة الأسبوعين. تصميم فاتح بهوية EPM وخط القاهرة، مع زر تحديث.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F5F4F1;--card:#FFFFFF;--ink:#23242A;--body:#3D3F46;--mut:#8B8C92;--faint:#B6B5B0;--line:#E8E6E1;--soft:#F4F3EF;--acc:#C08402;--red:#C62828;--redbg:#FCEEED;--col:#4B4E57;--ok:#4B4E57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.en{direction:ltr;unicode-bidi:isolate}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:16px}
+.id{display:flex;align-items:center;gap:16px}
+.id img{height:44px;width:auto;display:block}
+.id i{width:1px;height:38px;background:var(--line)}
+h1{font-size:21px;line-height:1.3;margin:0;font-weight:700;color:var(--ink)}
+.id small{display:block;font-size:12px;color:var(--mut)}
+.side{display:flex;align-items:center;gap:14px}
+.upd{font-size:12px;color:var(--mut);text-align:end;line-height:1.5}
+.upd b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.rf{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.rf:hover{border-color:var(--acc)}.rf:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rf:disabled{cursor:default;color:var(--mut)}
+.rf svg{width:16px;height:16px}.rf.busy svg{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rf.busy svg{animation:none}}
+.acc{height:3px;background:linear-gradient(to left,var(--acc) 0 140px,transparent 140px)}
+nav .wrap{display:flex;gap:30px;border-bottom:1px solid var(--line);margin-top:18px}
+nav button{font:inherit;font-size:15px;font-weight:600;color:var(--mut);background:none;border:0;border-bottom:2px solid transparent;padding:8px 0 10px;margin-bottom:-1px;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+nav button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{padding:22px 0 30px}
+section{margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+h2{font-size:16px;margin:0 0 16px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-size:12px;color:var(--mut);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.kpi .l{font-size:13px;color:var(--mut);font-weight:600}
+.kpi .v{font-size:40px;line-height:1.15;font-weight:700;color:var(--ink);margin:6px 0 2px}
+.kpi .n{font-size:12px;color:var(--mut);min-height:1.6em}
+.kpi.late .v{color:var(--red)}
+.kpi.late{box-shadow:inset 0 3px 0 var(--red)}
+.kpi.dl .v{color:var(--body)}
+.row2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+.donut{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.donut svg{width:170px;height:170px;flex:none}
+.donut .c1{font:700 30px Cairo,sans-serif;fill:var(--ink)}
+.donut .c2{font:500 12px Cairo,sans-serif;fill:var(--mut)}
+.lg{display:grid;gap:12px;flex:1;min-width:150px}
+.lg div{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:10px;font-size:14px}
+.lg i{width:12px;height:12px;border-radius:3px}
+.lg b{font-size:18px;color:var(--ink)}
+.lg small{grid-column:2/4;font-size:12px;color:var(--mut);margin-top:-8px}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.tl{background:var(--soft);border-radius:10px;padding:10px 12px 9px;display:flex;flex-direction:column;gap:2px}
+.tl .sn{font-size:12px;font-weight:600;color:var(--mut);direction:ltr;text-align:right;line-height:1.4}
+.tl .sc{font-size:28px;font-weight:700;color:var(--ink);line-height:1.2}
+.tl .sf{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tl .sf b{color:var(--red);font-weight:700}
+.tl .sf i{font-style:normal}
+.strip{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.strip b{color:var(--ink);font-weight:700;margin-inline-start:6px}
+.strip .r b{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.list{display:grid}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--soft)}
+.it:last-child{border-bottom:0}
+.who{font-weight:700;color:var(--ink);font-size:14px;line-height:1.35}
+.prj{font-size:13px;color:var(--body);line-height:1.35}
+.wo{font-size:11px;color:var(--faint);direction:ltr;unicode-bidi:isolate;display:inline-block;margin-top:2px}
+.st{font-size:11px;color:var(--mut);background:var(--soft);border-radius:5px;padding:1px 7px;direction:ltr;unicode-bidi:isolate;white-space:nowrap;margin-inline-start:6px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;text-align:center}
+.pill.r{color:var(--red);background:var(--redbg)}
+.pill.g{color:var(--body);background:var(--soft);font-weight:600}
+.pill small{display:block;font-size:10px;font-weight:500}
+.day{font-size:12px;font-weight:700;color:var(--acc);padding:12px 0 2px;border-bottom:1px solid var(--line)}
+.day:first-child{padding-top:0}
+.qty{font-size:12px;color:var(--mut);white-space:nowrap}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.more{font-size:12px;color:var(--mut);margin-top:10px}
+/* plan */
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--mut);margin:-6px 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:20px;height:8px;border-radius:4px;background:var(--col)}
+.sw.r{background:var(--red)}.sw.o{background:var(--soft);border:1px solid var(--line);height:12px;border-radius:2px}
+.sw.d{width:9px;height:9px;border-radius:1px;transform:rotate(45deg);background:#fff;border:2px solid var(--acc)}
+.sw.t{width:2px;height:14px;border-radius:0;background:var(--acc)}
+.gwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.gantt{--lw:230px;--dw:50px;min-width:calc(var(--lw) + 14 * var(--dw))}
+.gh,.gr{display:grid;grid-template-columns:var(--lw) 1fr}
+.gh{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:2}
+.wk{display:grid;grid-template-columns:1fr 1fr;font-size:12px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--soft)}
+.wk div{padding:6px 10px}.wk div+div{border-inline-start:1px solid var(--line)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);height:100%}
+.days div{text-align:center;padding:5px 0 7px;font-size:11px;color:var(--mut);line-height:1.35}
+.days div b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+.days div.off{background:var(--soft)}
+.days div.off b{color:var(--faint)}
+.days div.td b{color:#fff;background:var(--acc);border-radius:6px;width:26px;margin:0 auto}
+.days div.w2{border-inline-start:1px solid var(--line)}
+.lc{position:sticky;right:0;background:var(--card);z-index:1;border-inline-end:1px solid var(--line);padding:8px 12px}
+.gh .lc{display:flex;align-items:flex-end;font-size:12px;color:var(--mut);font-weight:600}
+.gr{border-bottom:1px solid var(--soft);min-height:56px}
+.gr:last-child{border-bottom:0}
+.gr .who{font-size:13px}.gr .prj{font-size:12px;color:var(--mut)}
+.track{position:relative;min-height:56px}
+.track .days{position:absolute;inset:0}
+.track .days div{padding:0}
+.gb{position:absolute;top:50%;margin-top:-6px;height:12px;border-radius:6px;background:var(--col)}
+.gb.late{background:var(--red)}
+.dia{position:absolute;top:50%;margin-top:-7px;width:13px;height:13px;transform:translateX(50%) rotate(45deg);background:#fff;border:2px solid var(--acc);border-radius:2px}
+.dia.late{border-color:var(--red)}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);opacity:.55}
+.foot{font-size:12px;color:var(--mut);margin-top:12px}
+footer{border-top:1px solid var(--line);background:var(--card)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:12px;font-size:12px;color:var(--mut)}
+[hidden]{display:none!important}
+@media(max-width:1060px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row2,.two{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{padding:0 14px}h1{font-size:18px}.id img{height:36px}.id small{display:none}.side{width:100%;justify-content:space-between}.upd{text-align:start}.kpi{padding:14px 16px}.kpi .v{font-size:32px}.card{padding:16px}.donut{justify-content:center}.stg{grid-template-columns:repeat(2,minmax(0,1fr))}.gantt{--lw:150px;--dw:44px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="id"><img src="logo.png" alt="EPM"><i></i><div><h1>موقف الإنتاج</h1><small>Egyptian Panel Manufacture</small></div></div>
+ <div class="side"><div class="upd" id="upd" aria-live="polite">آخر تحديث</div><button class="rf" id="rf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span id="rfl">تحديث</span></button></div>
+</div><div class="acc"></div></header>
+<nav><div class="wrap" role="tablist">
+ <button role="tab" id="t-dash" aria-selected="true">نظرة عامة</button>
+ <button role="tab" id="t-plan" aria-selected="false">خطة الأسبوعين</button>
+</div></nav>
+<main class="wrap">
+ <div id="v-dash">
+  <section class="kpis" id="kpis"></section>
+  <section class="row2">
+   <div class="card"><h2>التزام مواعيد التسليم <small>الأوامر الجارية</small></h2><div class="donut" id="donut"></div></div>
+   <div class="card"><h2>الأوامر الجارية حسب المرحلة <small>بترتيب مراحل التنفيذ</small></h2><div class="stg" id="stg"></div><div class="strip" id="strip"></div></div>
+  </section>
+  <section class="two">
+   <div class="card"><h2>الأوامر المتأخرة <small id="lateNote"></small></h2><div class="list" id="late"></div></div>
+   <div class="card"><h2>التسليمات القادمة <small id="nextNote"></small></h2><div class="list" id="next"></div></div>
+  </section>
+ </div>
+ <div id="v-plan" hidden>
+  <section class="card">
+   <h2>خطة تنفيذ الأوامر <small id="range"></small></h2>
+   <div class="legend"><span><i class="sw"></i>فترة التنفيذ</span><span><i class="sw r"></i>متأخر عن الخطة</span><span><i class="sw d"></i>موعد التسليم</span><span><i class="sw t"></i>اليوم</span><span><i class="sw o"></i>الخميس والجمعة</span></div>
+   <div class="gwrap"><div class="gantt" id="gantt"></div></div>
+   <div class="foot" id="planFoot"></div>
+  </section>
+ </div>
+</main>
+<footer><div class="wrap"><span>يتم تحديث البيانات تلقائيًا الساعة 8 ص و12 ظ و3 م و5 م، من السبت إلى الأربعاء</span><span>EPM | Egyptian Panel Manufacture</span></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const DS=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const fd=s=>{const d=P(s);return d?`${d.getDate()}/${d.getMonth()+1}`:'—'};
+const off=d=>d.getDay()===4||d.getDay()===5;
+const nums=s=>(String(s||'').match(/\d+/g)||[]);
+const pj=r=>{const p=(r.project||'').trim();return p&&p!=='-'?p:''};
+const ORDER=['Mech. Design','Elec. Design','Approvals','Manufacturing','Assembly','Power','Control','Power/Control','Test Area','Packing'];
+const who=r=>`<div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<span class="wo">${esc(r.wo)}</span>`;
+
+function tabs(){const p=location.hash==='#plan';$('v-dash').hidden=p;$('v-plan').hidden=!p;$('t-dash').setAttribute('aria-selected',!p);$('t-plan').setAttribute('aria-selected',p)}
+$('t-dash').addEventListener('click',()=>{history.replaceState(null,'','#overview');tabs()});
+$('t-plan').addEventListener('click',()=>{history.replaceState(null,'','#plan');tabs()});
+addEventListener('hashchange',tabs);tabs();
+
+function donut(open,lf,ld,nodue){
+ const ok=Math.max(0,open-lf-ld-nodue),seg=[[ok,'#4B4E57','في الموعد','لم يتجاوز موعد تسليمها'],[lf,'#C62828','متأخرة في الانتهاء','عدّت موعد التسليم ولسه في التنفيذ'],[ld,'#DDBB6E','متأخرة في التسليم','الشغل خلص ومستني الاستلام'],[nodue,'#DAD8D2','بدون موعد','لم يُحدد موعد تسليمها بعد']];
+ const R=62,C=2*Math.PI*R,vis=seg.filter(s=>s[0]>0);let a=0;
+ const arcs=open?vis.map(([v,c])=>{const l=v/open*C,g=vis.length>1?2:0;const el=`<circle r="${R}" cx="85" cy="85" fill="none" stroke="${c}" stroke-width="22" stroke-dasharray="${Math.max(0,l-g)} ${C}" stroke-dashoffset="${-a}" transform="rotate(-90 85 85)"/>`;a+=l;return el}).join(''):'';
+ const pct=open?Math.round(ok/open*100):0;
+ $('donut').innerHTML=`<svg viewBox="0 0 170 170" role="img" aria-label="${pct}% من الأوامر الجارية في الموعد"><circle r="${R}" cx="85" cy="85" fill="none" stroke="#F1F0EC" stroke-width="22"/>${arcs}<text x="85" y="88" text-anchor="middle" class="c1">${pct}%</text><text x="85" y="110" text-anchor="middle" class="c2">في الموعد</text></svg><div class="lg">${seg.map(([v,c,l,n])=>`<div><i style="background:${c}"></i><span>${l}</span><b>${v}</b><small>${n}</small></div>`).join('')}</div>`;
+}
+
+function stages(plan,asof){
+ const m=new Map();
+ for(const r of plan){const k=r.stage||'—',o=m.get(k)||{n:0,q:0,l:0,d:0};o.n++;o.q+=r.qty||0;if(r.due&&r.due<asof){if(r.ae)o.d++;else o.l++}m.set(k,o)}
+ const keys=[...ORDER.filter(k=>m.has(k)),...[...m.keys()].filter(k=>!ORDER.includes(k))];
+ $('stg').innerHTML=keys.map(k=>{const o=m.get(k);return `<div class="tl"><div class="sn">${esc(k)}</div><div class="sc">${o.n}</div><div class="sf"><span>${o.q} لوحة</span></div></div>`}).join('');
+}
+
+function gantt(plan,asof){
+ const t=P(asof)||new Date();t.setHours(0,0,0,0);
+ const s0=new Date(t);s0.setDate(t.getDate()-((t.getDay()+1)%7));
+ const N=14,D=[...Array(N)].map((_,i)=>{const d=new Date(s0);d.setDate(s0.getDate()+i);return d});
+ const f=d=>`${d.getDate()}/${d.getMonth()+1}`;
+ $('range').textContent=`من ${f(D[0])} إلى ${f(D[N-1])}`;
+ const col=d=>Math.round((d-s0)/864e5),pct=i=>i/N*100;
+ const cells=l=>D.map((d,i)=>`<div class="${off(d)?'off':''}${+d===+t?' td':''}${i===7?' w2':''}">${l?`${DS[d.getDay()]}<b>${d.getDate()}</b>`:''}</div>`).join('');
+ const rows=plan.filter(r=>r.ps&&r.pe&&col(P(r.pe))>=0&&col(P(r.ps))<N).sort((a,b)=>(a.ps>b.ps)-(a.ps<b.ps)||(a.pe>b.pe)-(a.pe<b.pe));
+ const now=`<i class="now" style="right:${pct(col(t)+.5)}%"></i>`;
+ let h=`<div class="gh"><div class="lc">العميل / المشروع</div><div><div class="wk"><div>هذا الأسبوع</div><div>الأسبوع القادم</div></div><div class="days">${cells(1)}</div></div></div>`;
+ for(const r of rows){
+  const a=Math.max(0,col(P(r.ps))),b=Math.min(N,col(P(r.pe))+1),late=r.pstate==='متأخر عن الخطة';
+  let dia='';if(r.due){const dc=col(P(r.due));if(dc>=0&&dc<N)dia=`<i class="dia${P(r.due)<t?' late':''}" style="right:${pct(dc+.5)}%"></i>`}
+  h+=`<div class="gr"><div class="lc">${who(r)}</div><div class="track"><div class="days">${cells(0)}</div>${now}<div class="gb${late?' late':''}" style="right:${pct(a)}%;width:${pct(b-a)}%" title="${esc(fd(r.ps))} – ${esc(fd(r.pe))}"></div>${dia}</div></div>`;
+ }
+ $('gantt').innerHTML=rows.length?h:'<div class="empty" style="padding:16px">لا توجد أوامر مخططة في هذه الفترة</div>';
+ const np=plan.filter(r=>!(r.ps&&r.pe)).length;
+ const am=n=>n>=3&&n<=10?`${n} أوامر`:`${n} أمر`;
+ $('planFoot').textContent=`${am(rows.length)} مخطط تنفيذها خلال الأسبوعين`+(np?`، و${am(np)} جارية لم تُحدد خطتها بعد.`:'.');
+}
+
+function render(D){
+ const c=D.cards,v=k=>(c[k]||{v:0}).v;
+ const b=D.built||'',hh=+b.slice(11,13),mm=b.slice(14,16),dd=P(b.slice(0,10));
+ $('upd').innerHTML=`آخر تحديث<b>${dd?esc(DN[dd.getDay()]+' '+dd.getDate()+'/'+(dd.getMonth()+1)):''} · ${hh%12||12}:${esc(mm)} ${hh<12?'ص':'م'}</b>`;
+ const on=nums(c.open.note),sn=nums(c.sheet_open.note),ln=nums(c.late.note),A=D.asof||'';
+ const PL=D.plan.filter(r=>r.due&&r.due<A);
+ let lf=PL.filter(r=>!r.ae).length,ld=PL.length-lf;
+ if(PL.length!==v('late')&&ln.length===2){lf=+ln[0];ld=+ln[1]}
+ const K=[['الأوامر الجارية',v('open'),on[0]?`من إجمالي ${on[0]} أمر`:'',''],
+  ['متأخرة في الانتهاء',lf,'عدّت موعد التسليم ولسه في التنفيذ','late'],
+  ['متأخرة في التسليم',ld,'الشغل خلص ومستني الاستلام','dl'],
+  ['تسليمات خلال 7 أيام',v('due7'),'',''],['تم تسليمها هذا الشهر',v('delivered_month'),'','']];
+ $('kpis').innerHTML=K.map(([l,n,e,r])=>`<div class="kpi${r==='late'&&n>0?' late':r==='dl'?' dl':''}"><div class="l">${l}</div><div class="v">${n}</div><div class="n">${esc(e)}</div></div>`).join('');
+ donut(v('open'),lf,ld,v('no_due'));
+ stages(D.plan,D.asof||'');
+ const S=[['متأخرة عن الخطة',v('late_plan'),1],['نواقص مفتوحة',v('short_open'),1],['طلبات صاج مفتوحة',v('sheet_open')+(sn.length===2?` (مجلفن ${sn[0]} · مدهون ${sn[1]})`:''),0]];
+ $('strip').innerHTML=S.map(([l,n,r])=>`<span class="${r&&parseInt(n)>0?'r':''}">${l}<b>${esc(n)}</b></span>`).join('');
+ const LF=PL.filter(r=>!r.ae).sort((x,y)=>(x.due>y.due)-(x.due<y.due)),LD=D.late.filter(r=>!(r.dp>0));
+ const nF=Math.min(LF.length,6),nD=Math.max(0,Math.min(LD.length,6-nF));
+ $('lateNote').textContent='';
+ let lh=`<div class="day" style="color:var(--red)">متأخرة في الانتهاء · ${lf}</div>`;
+ lh+=nF?LF.slice(0,nF).map(r=>`<div class="it"><div>${who(r)}<span class="st">${esc(r.stage)}</span></div><span class="pill r">${r.dp} يوم<small>تأخير</small></span></div>`).join(''):'<div class="empty">لا يوجد</div>';
+ lh+=`<div class="day" style="color:var(--mut);padding-top:16px">متأخرة في التسليم · ${ld}${ld>nD?` <span style="font-weight:500">(أقدم ${nD})</span>`:''}</div>`;
+ lh+=nD?LD.slice(0,nD).map(r=>`<div class="it"><div>${who(r)}<span class="st">${esc(r.stage)}</span></div><span class="pill g">${r.dc>0?r.dc:0} يوم<small>مستني الاستلام</small></span></div>`).join(''):'<div class="empty">لا يوجد</div>';
+ $('late').innerHTML=lh;
+ const X=D.next7.slice(0,7);
+ $('nextNote').textContent=v('due7')>X.length?`أقرب ${X.length} من ${v('due7')}`:'';
+ let h='',last='';
+ for(const r of X){const d=P(r.due),k=r.due||'';if(k!==last){h+=`<div class="day">${d?esc(DN[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)):'—'}</div>`;last=k}
+  h+=`<div class="it"><div>${who(r)}<span class="st">${esc(r.stage)}</span></div><span class="qty">${esc(r.qty)} لوحة</span></div>`}
+ $('next').innerHTML=X.length?h:'<div class="empty">لا توجد تسليمات خلال الأسبوع</div>';
+ gantt(D.plan,D.asof);
+}
+
+const rf=$('rf'),rfl=$('rfl');
+function load(btn){
+ if(btn){rf.disabled=true;rf.classList.add('busy');rfl.textContent='جاري التحديث الآن';$('upd').textContent='جاري التحديث الآن…'}
+ const t0=Date.now();
+ return fetch('data.json?t='+t0,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(D=>new Promise(ok=>setTimeout(()=>ok(D),btn?Math.max(0,800-(Date.now()-t0)):0))).then(render)
+  .catch(()=>{$('upd').textContent='تعذر تحميل البيانات، حاول مرة أخرى.'})
+  .finally(()=>{rf.disabled=false;rf.classList.remove('busy');rfl.textContent='تحديث'});
+}
+rf.addEventListener('click',()=>load(true));
+load(false);
+}
+</script>
+</body>
+</html>
