@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1240">
 <title>متابعة الشغل - EPM</title>
-<meta name="claude:search" content="ملخص تنفيذي لموقف الإنتاج في مصنع اللوحات لصاحب الشركة: الأوامر الجارية والمتأخرة والتسليمات مقسمة Electrical و Steel، الأوامر حسب المرحلة، أحدث الأوامر وآخر التسليمات، وخطة الأسبوعين. تفاعلي: فلتر القسم وتفاصيل كل أمر بالضغط عليه.">
+<meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16
 .seg button{border:0;background:none;color:var(--mut);font-size:13px;font-weight:600;padding:5px 16px;border-radius:7px;cursor:pointer;min-height:34px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .seg button span{font-weight:500;opacity:.75;margin-inline-start:4px}
-main{padding:22px 0 30px}
+main.wrap{padding-block:22px 30px}
 section{margin-bottom:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
 h2{font-size:16px;margin:0 0 14px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -266,11 +266,22 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px}
 .pill.a{color:#7A5A12;background:var(--accbg)}
 .dlgGo{display:block;width:100%;margin-top:4px;font:700 14px Cairo,sans-serif;border:1px solid var(--acc);color:#7A5A12;background:var(--accbg);border-radius:10px;padding:9px;cursor:pointer;min-height:44px}
 .tv>*+*{margin-top:20px}
+#gate{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#gate form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 34px;width:min(460px,100%);box-shadow:0 14px 40px rgba(30,30,40,.10);display:grid;gap:14px;text-align:center}
+#gate img{height:64px;margin:0 auto 6px}#gate h2{justify-content:center;font-size:22px;margin:0}#gate p{margin:0;color:var(--mut);font-size:14px}
+#gate input[type=password]{font:600 20px Cairo,sans-serif;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:56px;width:100%;direction:ltr}
+#gate input[type=password]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+#gate label{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;min-height:44px;cursor:pointer}#gate label input{width:20px;height:20px;accent-color:var(--acc)}
+#gate button{font:700 17px Cairo,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:12px;min-height:56px;cursor:pointer}#gate button:disabled{opacity:.6}
+#gate .er{color:var(--red);font-weight:600;min-height:1.6em}
+@media(max-width:1240px) and (pointer:coarse){#gate form{width:760px;padding:60px 56px;gap:26px}#gate img{height:110px}#gate h2{font-size:42px}#gate p,#gate label{font-size:26px}#gate input[type=password]{font-size:36px;min-height:96px}#gate button{font-size:32px;min-height:96px}#gate label input{width:36px;height:36px}}
+.stale{color:var(--red)!important}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-in"><img src="logo.png" alt=""><div class="sp-dots"><i></i><i></i><i></i><i></i></div><div class="sp-t">موقف الإنتاج</div></div></div>
+<div id="gate" hidden><form id="gf"><img src="logo.png" alt="EPM"><h2>موقف الإنتاج</h2><p>اكتب الباسورد عشان تفتح الصفحة</p><input type="password" id="gp" autocomplete="current-password" aria-label="الباسورد" required><label><input type="checkbox" id="gr" checked>افتكرني على الجهاز ده</label><button id="gb">افتح</button><div class="er" id="ge" role="alert"></div></form></div>
 <header class="hero"><div class="hero-bg" aria-hidden="true"><svg viewBox="0 0 520 210" preserveAspectRatio="xMinYMid slice"><g fill="none" stroke="#C08402" stroke-width="1"><path d="M0 40H210V95H330V30H520" opacity=".35"/><path d="M0 120H130V165H280V120H420V70H520" opacity=".25"/><path d="M60 0V40M210 95V210M330 0V30M420 120V210M130 120V60H40" opacity=".18"/></g><g fill="#C08402"><circle cx="210" cy="40" r="3.5" opacity=".5"/><circle cx="330" cy="95" r="3.5" opacity=".45"/><circle cx="130" cy="165" r="3" opacity=".35"/><circle cx="420" cy="70" r="3" opacity=".4"/><circle cx="280" cy="120" r="2.5" opacity=".3"/></g></svg></div>
 <div class="wrap">
  <div class="hb"><div class="id"><img src="logo.png" alt="EPM"><span>EGYPTIAN PANEL MANUFACTURE</span></div>
@@ -316,7 +327,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px}
  </div>
 </main>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><div id="dlgT"></div><button class="dx" id="dlgX" type="button" aria-label="إغلاق">×</button></div><div class="dg" id="dlgB"></div></dialog>
-<footer><div class="wrap"><span>يتم تحديث البيانات تلقائيًا الساعة 10 ص و2 م و5 م، من السبت إلى الأربعاء</span><span>EPM | Egyptian Panel Manufacture</span></div></footer>
+<footer><div class="wrap"><span>البيانات بتتحدث لوحدها من سيستم المصنع</span><span>EPM | Egyptian Panel Manufacture</span></div></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -454,7 +465,7 @@ function trk(){
  if(!O[trkWO]||!D.plan.some(r=>r.wo===trkWO))trkWO='';
  const r=D.plan.find(x=>x.wo===trkWO);
  $('cbi').value=r?`${r.client||''}${pj(r)?' · '+pj(r):''}  ${r.wo}`:'';
- if(!r){$('trk').innerHTML='<section class="card"><div class="empty" style="text-align:center;padding:30px 0">اختار أمر من القايمة عشان تظهر كل بياناته</div></section>';return}
+ if(!r){$('trk').innerHTML=`<section class="card"><div class="empty" style="text-align:center;padding:30px 0">${L.length?'اختار أمر من القايمة عشان تظهر كل بياناته':'لسه مفيش أوامر جارية'}</div></section>`;return}
  const o=O[trkWO],f=o.f,A=D.asof||'',used=new Set();
  const g=k=>{used.add(k);return f[k]||''};
  const due=g('ميعاد التسليم المطلوب'),dlv=g('تاريخ التسليم'),ae=g('نهاية فعلية'),st=g('المرحلة'),stat=g('الحالة'),ps=g('بداية مخططة'),pe=g('نهاية مخططة'),od=g('تاريخ الأمر');
@@ -475,7 +486,7 @@ function trk(){
  const jd=GRP.map(([l,k],i)=>i===0?od:k?f[k]:'');
  let cur=curG;if(dlv)cur=7;
  h+=`<section class="card"><h2>رحلة الأمر <small>أيام العمل بين كل مرحلة واللي بعدها (من غير الخميس والجمعة)</small></h2><div class="jr">${GRP.map(([l],i)=>{const done=i<cur||(i===6&&dlv),c=i===cur&&!dlv;const d=jd[i];let w='';if(d){const to=jd.slice(i+1).find(Boolean)||(c?A:'');if(to&&i<6){const x=wd(d,to);if(x!=null)w=`<span class="jw">${x} يوم</span>`}}
-   return `<div class="jn${done?' done':''}${c?' cur':''}${c&&lateF?' late':''}"><div class="dot">${done?'✓':i+1}</div><div class="jl">${l}</div><div class="jd">${d?fd(d):(done?'—':'')}</div>${w}</div>`}).join('')}</div><div class="jnote">تواريخ دخول المراحل بتتسجل من 21/12، فالأوامر الأقدم ممكن يكون ناقصها تواريخ.</div></section>`;
+   return `<div class="jn${done?' done':''}${c?' cur':''}${c&&lateF?' late':''}"><div class="dot">${done?'✓':i+1}</div><div class="jl">${l}</div><div class="jd">${d?fd(d):(done?'—':'')}</div>${w}</div>`}).join('')}</div></section>`;
  GRP.forEach(([,k])=>k&&used.add(k));
  // dates + details
  const DK=['تاريخ الأمر','ميعاد التسليم المطلوب','بداية مخططة','نهاية مخططة','بداية فعلية','نهاية فعلية','تاريخ التسليم','آخر تحديث'];
@@ -563,17 +574,32 @@ function render(){
 }
 
 const rf=$('rf'),rfl=$('rfl');
+/* البيانات متشفرة: المفتاح بيطلع من الباسورد هنا على الجهاز، والباسورد ما بيتبعتش لأي مكان */
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let KEY=null,ENV=null,IV='';
+const idb=(m,f)=>new Promise((ok,no)=>{const q=indexedDB.open('epm-owner',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('k',m),r=f(t.objectStore('k'));t.oncomplete=()=>{q.result.close();ok(r&&r.result)};t.onerror=()=>no(t.error)}});
+async function derive(pw,e){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFC')),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:un(e.salt),iterations:e.iter,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function opn(e,k){const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:un(e.iv)},k,un(e.ct));return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}
+function show(x){D=x;IV=ENV.iv;$('gate').hidden=true;render()}
+function ask(t){KEY=null;$('ge').textContent=t||'';$('gate').hidden=false;$('gp').value='';if(matchMedia('(pointer:fine)').matches)$('gp').focus()}
+$('gf').addEventListener('submit',async e=>{e.preventDefault();const b=$('gb');b.disabled=true;b.textContent='لحظة واحدة…';$('ge').textContent='';
+ try{if(!ENV)await env();const k=await derive($('gp').value,ENV);let x;try{x=await opn(ENV,k)}catch(_){throw Error('الباسورد مش صح، جرّب تاني.')}KEY={salt:ENV.salt,k};try{await idb('readwrite',s=>$('gr').checked?s.put(KEY,'key'):s.delete('key'))}catch(_){}$('gp').value='';show(x)}
+ catch(x){$('ge').textContent=/[\u0600-\u06FF]/.test(x.message)?x.message:'مفيش نت دلوقتي، جرّب تاني.'}finally{b.disabled=false;b.textContent='افتح'}});
+async function env(){const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('الصفحة لسه بتتجهز. جرّب بعد شوية.');const e=await r.json();if(!e||e.epm!==1)throw Error('الصفحة لسه بتتجهز. جرّب بعد شوية.');return ENV=e}
 function load(btn){
  if(btn){rf.disabled=true;rf.classList.add('busy');rfl.textContent='جاري التحديث الآن';$('upd').textContent='جاري التحديث الآن…'}
  const t0=Date.now();
- return fetch('data.json?t='+t0,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
-  .then(x=>new Promise(ok=>setTimeout(()=>ok(x),btn?Math.max(0,800-(Date.now()-t0)):0))).then(x=>{D=x;render()})
-  .catch(()=>{$('upd').textContent='تعذر تحميل البيانات، حاول مرة أخرى.'})
+ return env().then(async e=>{if(!KEY){try{KEY=await idb('readonly',s=>s.get('key'))}catch(_){}}
+   if(!KEY)return ask();if(KEY.salt!==e.salt)return ask('الباسورد اتغير. اكتب الباسورد الجديد.');
+   if(e.iv===IV&&D){if(btn)render();return}const x=await opn(e,KEY.k);if(btn)await new Promise(ok=>setTimeout(ok,Math.max(0,800-(Date.now()-t0))));show(x)})
+  .catch(x=>{const m=/[\u0600-\u06FF]/.test(x.message)?x.message:'مفيش نت دلوقتي. المعروض آخر تحديث وصل.';if(D){if(btn){render();$('upd').insertAdjacentHTML('beforeend','<span class="stale">مفيش نت دلوقتي</span>')}}else{$('upd').textContent=m;ask(m)}})
   .finally(()=>{rf.disabled=false;rf.classList.remove('busy');rfl.textContent='تحديث'});
 }
 rf.addEventListener('click',()=>load(true));
+/* التجديد لوحدها: كل دقيقتين والصفحة قدامه، وأول ما يرجع لها. ما بتقاطعوش وهو بيختار أمر أو فاتح تفاصيل */
+const quiet=()=>{if(!document.hidden&&KEY&&!rf.disabled&&!$('dlg').open&&$('cbl').hidden)load(false)};
+setInterval(quiet,12e4);document.addEventListener('visibilitychange',quiet);
 const T0=Date.now(),sp=$('splash');
-load(false).finally(()=>setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},Math.max(0,2500-(Date.now()-T0))));
+load(false).finally(()=>setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},Math.max(0,1200-(Date.now()-T0))));
 }
 </script>
 </body>
