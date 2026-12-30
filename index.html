@@ -266,6 +266,10 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px}
 .pill.a{color:#7A5A12;background:var(--accbg)}
 .dlgGo{display:block;width:100%;margin-top:4px;font:700 14px Cairo,sans-serif;border:1px solid var(--acc);color:#7A5A12;background:var(--accbg);border-radius:10px;padding:9px;cursor:pointer;min-height:44px}
 .tv>*+*{margin-top:20px}
+.mon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mon>div{background:var(--soft);border-radius:12px;padding:14px 16px}.mon .l{font-size:13px;font-weight:600;color:var(--mut)}.mon .v{font-size:32px;font-weight:700;color:var(--ink);line-height:1.25}.mon .p{font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mon .up{color:#1F7A3D;font-weight:700}.mon .dn{color:var(--red);font-weight:700}
+.dt td b.r{color:var(--red)}.dt td.z{color:var(--faint)}
 #gate{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #gate form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 34px;width:min(460px,100%);box-shadow:0 14px 40px rgba(30,30,40,.10);display:grid;gap:14px;text-align:center}
 #gate img{height:64px;margin:0 auto 6px}#gate h2{justify-content:center;font-size:22px;margin:0}#gate p{margin:0;color:var(--mut);font-size:14px}
@@ -302,6 +306,11 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px}
   <section class="two">
    <div class="tc"><div class="tch r"><h3>الأوامر المتأخرة</h3><span class="cnt" id="lateCnt"></span></div><div id="late"></div></div>
    <div class="tc"><div class="tch"><h3>التسليمات القادمة</h3><span class="cnt" id="nextNote"></span></div><div id="next"></div></div>
+  </section>
+  <section class="card" id="monBox" hidden><h2><span id="monT"></span><small id="monN"></small></h2><div class="mon" id="mon"></div></section>
+  <section class="two" id="moreBox" hidden>
+   <div class="tc"><div class="tch"><h3>أكبر العملاء</h3><span class="cnt" id="cliN"></span></div><div id="cli"></div></div>
+   <div class="tc"><div class="tch"><h3>السيلز</h3><span class="cnt" id="salN"></span></div><div id="sal"></div></div>
   </section>
   <section class="two">
    <div class="tc"><div class="tch"><h3>أحدث الأوامر</h3><span class="cnt">آخر ما نزل للتنفيذ</span></div><div id="newest"></div></div>
@@ -565,6 +574,14 @@ function render(){
  let nb='',last='';const nn=all?4:3;
  for(const r of X){const k=r.due||'';if(k!==last){nb+=`<tr class="sub"><td colspan="${nn}">${esc(fdl(r.due))}</td></tr>`;last=k}nb+=TR(r,ST(r)+DP(r)+`<td class="c">${Q(r.qty)}</td>`)}
  $('next').innerHTML=TB([['العميل / المشروع'],['المرحلة'],HD,['العدد','c']],nb,nn);
+ /* الشهر ده قصاد اللي فات، أكبر العملاء، السيلز */
+ const X2=(D.more||{})[dept];$('monBox').hidden=$('moreBox').hidden=!X2;
+ if(X2){const [m,q]=X2.mon,pc=x=>x.due?Math.round(x.ok/x.due*100):null,cell=(l,a,b,s='')=>{const d=a!=null&&b!=null?a-b:0;return `<div><div class="l">${l}</div><div class="v">${a==null?'—':a+s}</div><div class="p"><span>${MO[q.m-1]}: ${b==null?'—':b+s}</span>${d?`<span class="${d>0?'up':'dn'}">${d>0?'أعلى':'أقل'} بـ ${Math.abs(d)}${s?' نقطة':''}</span>`:''}</div></div>`};
+  $('monT').textContent=`${MO[m.m-1]} قصاد ${MO[q.m-1]}`;$('monN').textContent=`${MO[m.m-1]} لحد النهارده، و${MO[q.m-1]} شهر كامل`;
+  $('mon').innerHTML=cell('أوامر جديدة',m.newO,q.newO)+cell('أوامر اتسلمت',m.dlvO,q.dlvO)+cell('لوحات اتسلمت',m.dlvP,q.dlvP)+cell('التسليم في الميعاد',pc(m),pc(q),'%');
+  const n=(v,r)=>`<td class="c${v?'':' z'}">${v?(r?`<b class="r">${v}</b>`:v):'—'}</td>`,R2=x=>`<tr><td><div class="who">${esc(x.n)}</div></td>${n(x.orders)}<td class="c"><span class="q">${x.qty}</span></td>${n(x.open)}${n(x.late,1)}${n(x.dlv)}</tr>`,H2=f=>[[f],['الأوامر','c'],['اللوحات','c'],['شغال','c'],['متأخر','c'],['اتسلم','c']];
+  $('cliN').textContent=X2.cn>X2.clients.length?`أكبر ${X2.clients.length} من ${X2.cn} بعدد اللوحات`:'مرتبين بعدد اللوحات';$('cli').innerHTML=TB(H2('العميل'),X2.clients.map(R2).join(''),6);
+  $('salN').textContent=X2.nos?`${am(X2.nos)} من غير سيلز`:'مرتبين بعدد اللوحات';$('sal').innerHTML=TB(H2('السيلز'),X2.sales.map(R2).join(''),6)}
  const NW=(D.newest||[]).filter(inD);
  $('newest').innerHTML=TB([['العميل / المشروع'],['المرحلة'],HD,['العدد','c'],['تاريخ الأمر','c']],NW.map(r=>TR(r,ST(r)+DP(r)+`<td class="c">${Q(r.qty)}</td><td class="c">${DD(r.date)}</td>`)).join(''),all?5:4);
  const DV=(D.delivered||[]).filter(inD);
