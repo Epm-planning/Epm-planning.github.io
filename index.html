@@ -73,6 +73,7 @@ h2 small{font-size:12px;color:var(--mut);font-weight:500}
 .who{font-weight:700;color:var(--ink);font-size:14px;line-height:1.35}
 .prj{font-size:13px;color:var(--body);line-height:1.35}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:3px}
+.ofr{font-size:11.5px;font-weight:700;color:#8A5E00;white-space:nowrap;margin-inline-start:6px}
 .wo{font-size:11px;color:var(--faint);direction:ltr;unicode-bidi:isolate}
 .tag{font-size:11px;color:var(--mut);background:var(--soft);border-radius:5px;padding:0 7px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .it:hover .tag{background:#fff}
@@ -341,7 +342,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px}
  <div id="v-trk" class="tv" hidden>
   <section class="card"><div class="pk"><label for="cbi">اختار الأمر</label>
    <div class="cb" id="cb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="cbi" type="text" role="combobox" aria-expanded="false" aria-controls="cbl" aria-autocomplete="list" autocomplete="off" placeholder="ابحث باسم العميل أو المشروع أو رقم الأمر">
+    <input id="cbi" type="text" role="combobox" aria-expanded="false" aria-controls="cbl" aria-autocomplete="list" autocomplete="off" placeholder="ابحث بالعميل أو المشروع أو رقم العرض أو الأمر">
     <svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     <ul id="cbl" role="listbox" hidden></ul></div>
    <span class="pkn" id="pkn"></span></div></section>
@@ -367,7 +368,8 @@ const ORDER=['Mech. Design','Elec. Design','Approvals','Manufacturing','Assembly
 const DEPTS=['Electrical','Steel'];
 let D=null,dept=localStorage.getItem('epm-dept')||'all',INFO=new Map();
 const inD=r=>dept==='all'||r.dept===dept;
-const who=(r,extra='')=>`<div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<div class="meta"><span class="wo">${esc(r.wo)}</span>${extra}</div>`;
+const OF=r=>r.offer?`<span class="ofr" title="رقم العرض"><bdi>${esc(r.offer)}</bdi></span>`:'';
+const who=(r,extra='')=>`<div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<div class="meta"><span class="wo">${esc(r.wo)}</span>${OF(r)}${extra}</div>`;
 const tagS=s=>s?`<span class="tag st">${esc(s)}</span>`:'';
 const tagD=r=>dept==='all'&&r.dept?`<span class="tag">${esc(r.dept)}</span>`:'';
 
@@ -382,7 +384,7 @@ $('bsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function facV(){const S=D.fac;$('bsw').hidden=!S;if(!S)return;const A=S.at,lt=A.filter(r=>r.late>0),L=A.filter(r=>r.end&&r.end<=S.day),left=l=>l.reduce((s,r)=>s+r.all-r.got,0),dy=n=>n===1?'يوم':n===2?'يومين':n+(n<11?' أيام':' يوم'),el=D.cards.open.v,ll=D.plan.filter(r=>r.due&&r.due<D.asof&&!r.ae).length;
  const bt=(k,t,s,n,l,ic)=>`<button type="button" role="tab" data-b="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span><b>${t}</b><small>${s}</small></span><span class="n">${n}${l?`<i class="r">${l} متأخر</i>`:'<i>في الميعاد</i>'}</span></button>`;
  $('bsw').innerHTML=bt('el','الكهربا والإنتاج','كل أوامر الشغل من الاعتماد للتسليم',el,ll,'<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/>')+bt('sm','مصنع الصاج','اللي عند المصنع، والمستلم، والمتأخر',A.length,lt.length,'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.500 9 5 9-5M3 17l9 5 9-5"/>');
- const W=r=>`<td><div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<span class="wo">${esc(r.wo)}</span></td>`,C1=t=>`<td class="c">${t}</td>`,DD=s=>{const d=P(s);return d?`<span class="dd">${d.getDate()}/${d.getMonth()+1}<small>${DN[d.getDay()]}</small></span>`:'—'},LN=r=>`<td class="lnc">${r.lines.map(([t,c,g,q])=>`<div class="sln"><i class="${t==='مجلفن'?'g':''}"></i><span>${esc(t)}${c?` <small>${esc(c)}</small>`:''}</span><span class="b"><u style="width:${q?Math.min(100,g/q*100).toFixed(0):0}%"></u></span><b>${g} من ${q}</b></div>`).join('')}${r.item?`<div class="mis">ناقص: ${esc(r.item)}</div>`:''}</td>`;
+ const W=r=>`<td><div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<span class="wo">${esc(r.wo)}</span>${OF(r)}</td>`,C1=t=>`<td class="c">${t}</td>`,DD=s=>{const d=P(s);return d?`<span class="dd">${d.getDate()}/${d.getMonth()+1}<small>${DN[d.getDay()]}</small></span>`:'—'},LN=r=>`<td class="lnc">${r.lines.map(([t,c,g,q])=>`<div class="sln"><i class="${t==='مجلفن'?'g':''}"></i><span>${esc(t)}${c?` <small>${esc(c)}</small>`:''}</span><span class="b"><u style="width:${q?Math.min(100,g/q*100).toFixed(0):0}%"></u></span><b>${g} من ${q}</b></div>`).join('')}${r.item?`<div class="mis">ناقص: ${esc(r.item)}</div>`:''}</td>`;
  const ST=r=>r.stop?`<span class="pill g">${r.stop===2?'باقي جزء':'واقف'}</span>`:r.late?`<span class="pill r">متأخر ${dy(r.late)}</span>`:r.end===D.asof?'<span class="pill a">المفروض النهارده</span>':'<span class="pill k">في الميعاد</span>';
  const T=(t,n,H,rows,none,c='')=>`<section class="tc"><div class="tch ${c}"><h3>${t}</h3><span class="cnt">${n}</span></div>${rows.length?`<table class="dt"><thead><tr>${H.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`:`<table class="dt"><tbody><tr><td class="empty">${none}</td></tr></tbody></table>`}</section>`,Q=r=>C1(`<span class="q">${r.qty}<small>لوحة</small></span>`),row=(r,h)=>`<tr class="row" data-wo="${esc(r.wo)}" tabindex="0">${W(r)}${h}</tr>`;
  const main=r=>row(r,Q(r)+LN(r)+C1(DD(r.req))+C1(DD(r.end)+(r.chg?`<small class="pkn">اتغير ${r.chg===1?'مرة':r.chg+' مرات'}</small>`:''))+C1(ST(r))+C1(DD(r.due))),HM=[['العميل / المشروع'],['العدد','c'],['استلمنا'],['اتطلب','c'],['ميعاد الاستلام','c'],['الموقف','c'],['تسليم العميل','c']],kp=(l,n,e,r)=>`<div class="kpi${r&&n?' late':''}"><div class="l">${l}</div><div class="v">${n}</div><div class="n">${e}</div></div>`,day=S.off?'يوم '+DN[P(S.day).getDay()]:'النهارده';
@@ -429,7 +431,7 @@ function gantt(plan,asof){
   for(const r of rs){
    const a=Math.max(0,col(P(r.ps))),b=Math.min(N-1,col(P(r.pe))),late=r.pstate==='متأخر عن الخطة';
    const dc=r.due?col(P(r.due)):-1,dl=r.due&&P(r.due)<t;
-   h+=`<tr class="r" data-wo="${esc(r.wo)}" tabindex="0" title="تنفيذ ${fd(r.ps)} – ${fd(r.pe)} · تسليم ${fd(r.due)}"><td class="lc"><div class="gl"><b>${esc(r.client||'—')}</b>${pj(r)?`<span>${esc(pj(r))}</span>`:''}</div><div class="gm"><span class="wo">${esc(r.wo)}</span>${r.stage?`<span class="gs">${esc(r.stage)}</span>`:''}</div></td>`;
+   h+=`<tr class="r" data-wo="${esc(r.wo)}" tabindex="0" title="تنفيذ ${fd(r.ps)} – ${fd(r.pe)} · تسليم ${fd(r.due)}"><td class="lc"><div class="gl"><b>${esc(r.client||'—')}</b>${pj(r)?`<span>${esc(pj(r))}</span>`:''}</div><div class="gm"><span class="wo">${esc(r.wo)}</span>${OF(r)}${r.stage?`<span class="gs">${esc(r.stage)}</span>`:''}</div></td>`;
    DY.forEach((d,i)=>{
     let inner='';
     if(i>=a&&i<=b){const c=['seg-b',late?'late':'',i===a&&col(P(r.ps))>=0?'first':'',i===b&&col(P(r.pe))<N?'last':''].filter(Boolean).join(' ');inner+=`<i class="${c}"></i>`}
@@ -448,7 +450,7 @@ function gantt(plan,asof){
 function openWO(wo){
  const r=INFO.get(wo);if(!r)return;
  const A=D.asof||'',lateF=r.due&&r.due<A&&!r.ae&&r.open,lateD=r.due&&r.due<A&&r.ae&&r.open;
- $('dlgT').innerHTML=`<div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<div class="meta"><span class="wo">${esc(r.wo)}</span>${r.dept?`<span class="tag">${esc(r.dept)}</span>`:''}</div>`;
+ $('dlgT').innerHTML=`<div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<div class="meta"><span class="wo">${esc(r.wo)}</span>${OF(r)}${r.dept?`<span class="tag">${esc(r.dept)}</span>`:''}</div>`;
  const F=[['المرحلة',r.stage,1],['الحالة',r.status,1],['عدد اللوحات',r.qty!=null&&r.qty!==''?`${r.qty} لوحة`:''],['نوع اللوحة',r.ptype,1],['تاريخ الأمر',r.date?fdl(r.date):''],['موعد التسليم المطلوب',r.due?fdl(r.due):'',0,lateF?'r':''],['فترة التنفيذ المخططة',r.ps&&r.pe?`${fd(r.ps)} – ${fd(r.pe)}`:''],['انتهاء الشغل',r.ae?fdl(r.ae):''],['التسليم',r.dlv?fdl(r.dlv):'']].filter(x=>x[1]);
  let note='';if(lateF)note='<div class="full"><b class="r">عدّى موعد التسليم ولسه في التنفيذ</b></div>';else if(lateD)note='<div class="full"><b>الشغل خلص ومستني الاستلام</b></div>';
  $('dlgB').innerHTML=F.map(([l,v,en,c])=>`<div>${l}<b class="${c||''}">${en?`<span class="en">${esc(v)}</span>`:esc(v)}</b></div>`).join('')+note+((D.orders||{})[wo]?`<div class="full"><button type="button" class="dlgGo" data-go="${esc(wo)}">تتبع الأمر بالكامل</button></div>`:'');
@@ -470,11 +472,11 @@ const fv=v=>isD(v)?fdy(v):v;
 const cbList=()=>D.plan.filter(inD);
 function cbDraw(q){
  const ul=$('cbl');q=(q||'').trim().toLowerCase();
- const L=cbList().filter(r=>!q||[r.client,pj(r),r.wo,r.stage].join(' ').toLowerCase().includes(q));
+ const L=cbList().filter(r=>!q||[r.client,pj(r),r.wo,r.offer,r.stage].join(' ').toLowerCase().includes(q));
  const gs=dept==='all'?DEPTS.map(k=>[k,L.filter(r=>r.dept===k)]).concat([['',L.filter(r=>!DEPTS.includes(r.dept))]]):[[dept,L]];
  let h='';
  for(const[g,rs]of gs){if(!rs.length)continue;if(g)h+=`<li class="gh" role="presentation">${esc(g)} · ${rs.length}</li>`;
-  h+=rs.map(r=>`<li role="option" id="o-${esc(r.wo.replace(/\W/g,''))}" data-pick="${esc(r.wo)}" aria-selected="${r.wo===trkWO}"><div><div class="l1">${esc(r.client||'—')}${pj(r)?`<span>${esc(pj(r))}</span>`:''}</div></div><div class="l2"><span class="wo">${esc(r.wo)}</span>${r.stage?`<span class="tag st">${esc(r.stage)}</span>`:''}</div></li>`).join('')}
+  h+=rs.map(r=>`<li role="option" id="o-${esc(r.wo.replace(/\W/g,''))}" data-pick="${esc(r.wo)}" aria-selected="${r.wo===trkWO}"><div><div class="l1">${esc(r.client||'—')}${pj(r)?`<span>${esc(pj(r))}</span>`:''}</div></div><div class="l2"><span class="wo">${esc(r.wo)}</span>${OF(r)}${r.stage?`<span class="tag st">${esc(r.stage)}</span>`:''}</div></li>`).join('')}
  ul.innerHTML=h||'<li class="no">مفيش أمر بالاسم ده</li>';
 }
 function cbOpen(o){const cb=$('cb'),ul=$('cbl');cb.classList.toggle('open',o);ul.hidden=!o;$('cbi').setAttribute('aria-expanded',o);if(o)cbDraw($('cbi').dataset.typed==='1'?$('cbi').value:'')}
@@ -508,7 +510,7 @@ function trk(){
  g('رقم الأمر');g('العميل');g('المشروع');g('القسم');
  // header
  let h=`<section class="card"><div class="th"><div><div class="nm">${esc(f['العميل']||'—')}</div>${pj(r)?`<div class="pj">${esc(pj(r))}</div>`:''}
-  <div class="mt"><span class="chip k en">${esc(f['رقم الأمر'])}</span>${f['القسم']?`<span class="chip en">${esc(f['القسم'])}</span>`:''}${f['رقم العرض']?`<span class="chip">عرض ${esc(g('رقم العرض'))}</span>`:''}${f['العدد']?`<span class="chip">${esc(g('العدد'))} لوحة</span>`:''}${f['نوع اللوحة']?`<span class="chip en">${esc(g('نوع اللوحة'))}</span>`:''}</div></div>
+  <div class="mt"><span class="chip k en">${esc(f['رقم الأمر'])}</span>${f['القسم']?`<span class="chip en">${esc(f['القسم'])}</span>`:''}${f['رقم العرض']?`<span class="chip">${esc(g('رقم العرض'))}</span>`:''}${f['العدد']?`<span class="chip">${esc(g('العدد'))} لوحة</span>`:''}${f['نوع اللوحة']?`<span class="chip en">${esc(g('نوع اللوحة'))}</span>`:''}</div></div>
   <div class="rt">${st?`<span class="chip g en">${esc(st)}</span>`:''}${stat?`<span class="chip en">${esc(stat)}</span>`:''}${pst?`<span class="chip ${/متأخر/.test(pst)?'r':''}">${esc(pst)}</span>`:''}${prio?`<span class="chip ${/عاجل/.test(prio)?'r':''}">أولوية: ${esc(prio)}</span>`:''}</div></div>`;
  // kpis
  let dueTxt='—',dueCls='';
@@ -581,7 +583,7 @@ function render(){
  $('strip').innerHTML=(dept==='all'?S:S.slice(0,1)).map(([l,n,r])=>`<span class="${r&&parseInt(n)>0?'r':''}">${l}<b>${esc(n)}</b></span>`).join('');
  const LF=PL.filter(r=>!r.ae).sort((x,y)=>(x.due>y.due)-(x.due<y.due)),LD=D.late.filter(r=>!(r.dp>0)&&inD(r));
  const all=dept==='all';
- const W=r=>`<div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<span class="wo">${esc(r.wo)}</span>`;
+ const W=r=>`<div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<span class="wo">${esc(r.wo)}</span>${OF(r)}`;
  const DP=r=>all?`<td>${r.dept?`<span class="dpt${r.dept==='Steel'?' s':''}"><i></i>${esc(r.dept)}</span>`:'—'}</td>`:'';
  const ST=r=>`<td>${r.stage?`<span class="tag st">${esc(r.stage)}</span>`:'—'}</td>`;
  const DD=s=>{const d=P(s);return d?`<span class="dd">${d.getDate()}/${d.getMonth()+1}<small>${DN[d.getDay()]}</small></span>`:'—'};
