@@ -270,6 +270,12 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px}
 .mon>div{background:var(--soft);border-radius:12px;padding:14px 16px}.mon .l{font-size:13px;font-weight:600;color:var(--mut)}.mon .v{font-size:32px;font-weight:700;color:var(--ink);line-height:1.25}.mon .p{font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .mon .up{color:#1F7A3D;font-weight:700}.mon .dn{color:var(--red);font-weight:700}
 .dt td b.r{color:var(--red)}.dt td.z{color:var(--faint)}
+.bsw{display:flex;gap:12px;margin-top:20px}.bsw[hidden]{display:none}.bsw button{flex:1;display:flex;align-items:center;gap:14px;text-align:right;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 20px;cursor:pointer;font-family:inherit;color:var(--body)}.bsw button[aria-selected=true]{border-color:var(--acc);background:var(--accbg);box-shadow:inset 0 -3px 0 var(--acc)}.bsw svg{width:30px;height:30px;flex:none;color:var(--acc)}.bsw b{display:block;font-size:18px;font-weight:700;color:var(--ink);line-height:1.4}.bsw small{font-size:13px;color:var(--mut)}.bsw .n{margin-inline-start:auto;text-align:center;font-size:26px;font-weight:700;color:var(--ink);line-height:1.1}.bsw .n i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--mut)}.bsw .n i.r{color:var(--red);font-weight:700}
+.sln{display:grid;grid-template-columns:auto 118px 1fr 74px;gap:8px;align-items:center;font-size:12.5px;padding:2px 0}.sln>i{width:9px;height:9px;border-radius:50%;background:var(--acc)}.sln>i.g{background:#8FA0B5}.sln .b{height:7px;border-radius:7px;background:#ECEAE5;overflow:hidden}.sln .b u{display:block;height:100%;background:#4B4E57}.sln b{color:var(--ink);font-weight:700;white-space:nowrap}.sln small{color:var(--mut)}
+.pill.k{color:#1F6B37;background:#E7F3EA}.dt td.lnc{width:330px}
+.mis{font-size:12px;font-weight:600;color:var(--red);margin-top:4px}
+.cls{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cls>div{background:var(--soft);border-radius:12px;padding:14px 16px}.cls b{display:block;direction:ltr;text-align:right;font-size:14px;color:var(--ink)}.cls .v{font-size:28px;font-weight:700;color:var(--ink);line-height:1.3}.cls .v small{font-size:13px;font-weight:600;color:var(--mut)}.cls .cbr{display:flex;gap:2px;height:8px;border-radius:8px;overflow:hidden;background:#E3E1DB;margin:6px 0 8px}.cls .cbr i{background:#DDBB6E}.cls .cbr i+i{background:#4B4E57}.cls p{margin:0;display:flex;gap:18px;font-size:13px;color:var(--mut)}.cls p i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#DDBB6E;margin-inline-end:6px}.cls p span+span i{background:#4B4E57}
+.two.one1{grid-template-columns:1fr}.two[hidden]{display:none}
 #gate{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #gate form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 34px;width:min(460px,100%);box-shadow:0 14px 40px rgba(30,30,40,.10);display:grid;gap:14px;text-align:center}
 #gate img{height:64px;margin:0 auto 6px}#gate h2{justify-content:center;font-size:22px;margin:0}#gate p{margin:0;color:var(--mut);font-size:14px}
@@ -292,7 +298,8 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px}
  <div class="side"><div class="upd" id="upd" aria-live="polite">آخر تحديث</div><button class="rf" id="rf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span id="rfl">تحديث</span></button></div></div>
  <div class="ht"><div class="eyebrow" id="today"></div><h1>موقف الإنتاج</h1><p>صورة لحظية لأوامر الشغل في المصنع: اللي شغال، اللي جاي يتسلم، والخطة على أسبوعين.</p></div>
 </div><div class="acc"></div></header>
-<nav><div class="wrap">
+<div class="wrap bsw" id="bsw" role="tablist" aria-label="الفرع" hidden></div>
+<nav id="nv"><div class="wrap">
  <div class="tabs" role="tablist"><button role="tab" id="t-dash" aria-selected="true">نظرة عامة</button><button role="tab" id="t-plan" aria-selected="false">خطة الأسبوعين</button><button role="tab" id="t-trk" aria-selected="false">تتبع أمر</button></div>
  <div class="seg" id="seg" role="group" aria-label="القسم"></div>
 </div></nav>
@@ -307,16 +314,22 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px}
    <div class="tc"><div class="tch r"><h3>الأوامر المتأخرة</h3><span class="cnt" id="lateCnt"></span></div><div id="late"></div></div>
    <div class="tc"><div class="tch"><h3>التسليمات القادمة</h3><span class="cnt" id="nextNote"></span></div><div id="next"></div></div>
   </section>
+  <section class="two" id="aheadBox" hidden>
+   <div class="tc" id="expBox"><div class="tch r"><h3>متوقع يتأخر</h3><span class="cnt" id="expN"></span></div><div id="exp"></div></div>
+   <div class="tc" id="rdyBox"><div class="tch"><h3>جاهز ومستني العميل</h3><span class="cnt" id="rdyN"></span></div><div id="rdy"></div></div>
+  </section>
   <section class="card" id="monBox" hidden><h2><span id="monT"></span><small id="monN"></small></h2><div class="mon" id="mon"></div></section>
+  <section class="card" id="clsBox" hidden><h2>تصنيف اللوحات <small id="clsN"></small></h2><div class="cls" id="cls"></div></section>
   <section class="two" id="moreBox" hidden>
    <div class="tc"><div class="tch"><h3>أكبر العملاء</h3><span class="cnt" id="cliN"></span></div><div id="cli"></div></div>
-   <div class="tc"><div class="tch"><h3>السيلز</h3><span class="cnt" id="salN"></span></div><div id="sal"></div></div>
+   <div class="tc" id="salBox"><div class="tch"><h3>السيلز</h3><span class="cnt" id="salN"></span></div><div id="sal"></div></div>
   </section>
   <section class="two">
    <div class="tc"><div class="tch"><h3>أحدث الأوامر</h3><span class="cnt">آخر ما نزل للتنفيذ</span></div><div id="newest"></div></div>
    <div class="tc"><div class="tch"><h3>آخر التسليمات</h3><span class="cnt">آخر ما اتسلم للعميل</span></div><div id="delivered"></div></div>
   </section>
  </div>
+ <div id="v-sm" class="tv" hidden></div>
  <div id="v-plan" hidden>
   <section class="card">
    <h2>خطة تنفيذ الأوامر <small id="range"></small></h2>
@@ -358,12 +371,25 @@ const who=(r,extra='')=>`<div class="who">${esc(r.client||'—')}</div>${pj(r)?`
 const tagS=s=>s?`<span class="tag st">${esc(s)}</span>`:'';
 const tagD=r=>dept==='all'&&r.dept?`<span class="tag">${esc(r.dept)}</span>`:'';
 
-function tabs(){const h=location.hash,v=h==='#plan'?'plan':h.startsWith('#track')?'trk':'dash';for(const k of ['dash','plan','trk']){$('v-'+k).hidden=v!==k;$('t-'+k).setAttribute('aria-selected',v===k)}}
+function tabs(){const h=location.hash,sm=h==='#sheet'&&!!(D&&D.fac);$('nv').hidden=sm;$('v-sm').hidden=!sm;document.querySelector('.ht h1').textContent=sm?'مصنع الصاج':'موقف الإنتاج';document.querySelector('.ht p').textContent=sm?'كل أوامر الصاج عند المصنع: استلمنا قد إيه، وميعاد كل أمر، والمتأخر منها.':'صورة لحظية لأوامر الشغل في المصنع: اللي شغال، اللي جاي يتسلم، والخطة على أسبوعين.';for(const b of $('bsw').children)b.setAttribute('aria-selected',(b.dataset.b==='sm')===sm);if(sm){for(const k of ['dash','plan','trk'])$('v-'+k).hidden=true;return}const v=h==='#plan'?'plan':h.startsWith('#track')?'trk':'dash';for(const k of ['dash','plan','trk']){$('v-'+k).hidden=v!==k;$('t-'+k).setAttribute('aria-selected',v===k)}}
 $('t-dash').addEventListener('click',()=>{history.replaceState(null,'','#overview');tabs()});
 $('t-plan').addEventListener('click',()=>{history.replaceState(null,'','#plan');tabs()});
 $('t-trk').addEventListener('click',()=>{history.replaceState(null,'','#track');tabs()});
 addEventListener('hashchange',tabs);tabs();
 
+$('bsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;history.replaceState(null,'',b.dataset.b==='sm'?'#sheet':'#overview');tabs()});
+/* فرع مصنع الصاج */
+function facV(){const S=D.fac;$('bsw').hidden=!S;if(!S)return;const A=S.at,lt=A.filter(r=>r.late>0),L=A.filter(r=>r.end&&r.end<=S.day),left=l=>l.reduce((s,r)=>s+r.all-r.got,0),dy=n=>n===1?'يوم':n===2?'يومين':n+(n<11?' أيام':' يوم'),el=D.cards.open.v,ll=D.plan.filter(r=>r.due&&r.due<D.asof&&!r.ae).length;
+ const bt=(k,t,s,n,l,ic)=>`<button type="button" role="tab" data-b="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span><b>${t}</b><small>${s}</small></span><span class="n">${n}${l?`<i class="r">${l} متأخر</i>`:'<i>في الميعاد</i>'}</span></button>`;
+ $('bsw').innerHTML=bt('el','الكهربا والإنتاج','كل أوامر الشغل من الاعتماد للتسليم',el,ll,'<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/>')+bt('sm','مصنع الصاج','اللي عند المصنع، والمستلم، والمتأخر',A.length,lt.length,'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.500 9 5 9-5M3 17l9 5 9-5"/>');
+ const W=r=>`<td><div class="who">${esc(r.client||'—')}</div>${pj(r)?`<div class="prj">${esc(pj(r))}</div>`:''}<span class="wo">${esc(r.wo)}</span></td>`,C1=t=>`<td class="c">${t}</td>`,DD=s=>{const d=P(s);return d?`<span class="dd">${d.getDate()}/${d.getMonth()+1}<small>${DN[d.getDay()]}</small></span>`:'—'},LN=r=>`<td class="lnc">${r.lines.map(([t,c,g,q])=>`<div class="sln"><i class="${t==='مجلفن'?'g':''}"></i><span>${esc(t)}${c?` <small>${esc(c)}</small>`:''}</span><span class="b"><u style="width:${q?Math.min(100,g/q*100).toFixed(0):0}%"></u></span><b>${g} من ${q}</b></div>`).join('')}${r.item?`<div class="mis">ناقص: ${esc(r.item)}</div>`:''}</td>`;
+ const ST=r=>r.stop?`<span class="pill g">${r.stop===2?'باقي جزء':'واقف'}</span>`:r.late?`<span class="pill r">متأخر ${dy(r.late)}</span>`:r.end===D.asof?'<span class="pill a">المفروض النهارده</span>':'<span class="pill k">في الميعاد</span>';
+ const T=(t,n,H,rows,none,c='')=>`<section class="tc"><div class="tch ${c}"><h3>${t}</h3><span class="cnt">${n}</span></div>${rows.length?`<table class="dt"><thead><tr>${H.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`:`<table class="dt"><tbody><tr><td class="empty">${none}</td></tr></tbody></table>`}</section>`,Q=r=>C1(`<span class="q">${r.qty}<small>لوحة</small></span>`),row=(r,h)=>`<tr class="row" data-wo="${esc(r.wo)}" tabindex="0">${W(r)}${h}</tr>`;
+ const main=r=>row(r,Q(r)+LN(r)+C1(DD(r.req))+C1(DD(r.end)+(r.chg?`<small class="pkn">اتغير ${r.chg===1?'مرة':r.chg+' مرات'}</small>`:''))+C1(ST(r))+C1(DD(r.due))),HM=[['العميل / المشروع'],['العدد','c'],['استلمنا'],['اتطلب','c'],['ميعاد الاستلام','c'],['الموقف','c'],['تسليم العميل','c']],kp=(l,n,e,r)=>`<div class="kpi${r&&n?' late':''}"><div class="l">${l}</div><div class="v">${n}</div><div class="n">${e}</div></div>`,day=S.off?'يوم '+DN[P(S.day).getDay()]:'النهارده';
+ $('v-sm').innerHTML=`<section class="kpis">${kp('أوامر عند المصنع',A.length,(S.left||[]).map(([t,n])=>t+' '+n).join(' · ')+' لوحة باقية')}${kp('متأخر من المصنع',lt.length,lt.length?'أكتر تأخير '+dy(Math.max(...lt.map(r=>r.late))):'كله في ميعاده',1)}${kp('المفروض يوصل '+day,L.length,left(L)+' لوحة صاج')}${kp('وصل وناقصه بند',S.miss.length,'')}${kp('لسه ما اتطلبش',S.wait.length,'في التصميم أو المراجعة')}</section>`+(p=>!p||!p.n?'':`<section class="card"><h2>أداء المصنع آخر 30 يوم <small>الأيام أيام عمل، من غير الخميس والجمعة</small></h2><div class="mon">${[['أوامر وصلت',p.n,p.qty+' لوحة'],['وصل في ميعاده',Math.round(p.ok/p.n*100)+'%',p.ok+' من '+p.n],['متوسط التوريد',p.lead==null?'—':p.lead<1?'أقل من يوم':dy(p.lead),'من الطلب للاستلام'],['متوسط التأخير',p.late==null?'—':dy(p.late),p.late==null?'مفيش تأخير':'للأوامر اللي اتأخرت']].map(([l,v,n])=>`<div><div class="l">${l}</div><div class="v">${v}</div><div class="p"><span>${n}</span></div></div>`).join('')}</div>${p.chg?`<p class="foot">المصنع غيّر ميعاده ${p.chg===1?'مرة':p.chg===2?'مرتين':p.chg+' مرات'}.</p>`:''}</section>`)(S.perf)
+  +T('كل الأوامر عند مصنع الصاج',am(A.length),HM,A.map(main),'مفيش أوامر عند المصنع دلوقتي',lt.length?'r':'')
+  +'<section class="two">'+T('لسه ما اتطلبش من المصنع',am(S.wait.length),[['العميل / المشروع'],['العدد','c'],['واقف في'],['تسليم العميل','c']],S.wait.map(r=>row(r,Q(r)+`<td>${esc(r.why)}</td>`+C1(DD(r.due)))),'كل الصاج اتطلب')
+  +T('آخر صاج وصل',S.done.length?'آخر '+S.done.length:'',[['العميل / المشروع'],['العدد','c'],['وصل','c'],['الموقف','c']],[...S.miss.map(r=>row(r,Q(r)+C1(DD(r.out))+C1(`<span class="pill r">ناقص: ${esc(r.item||'بند')}</span>`))),...S.done.map(r=>row(r,Q(r)+C1(DD(r.out))+C1(r.late?`<span class="pill r">اتأخر ${dy(r.late)}</span>`:'<span class="pill k">في الميعاد</span>')))],'لسه مفيش صاج وصل')+'</section>';tabs()}
 function seg(){
  const bd=D.bydept||{},tot=D.cards.open.v;
  const opts=[['all','الكل',tot],...DEPTS.map(k=>[k,k,(bd[k]||{}).open||0])];
@@ -494,13 +520,13 @@ function trk(){
  // journey
  const jd=GRP.map(([l,k],i)=>i===0?od:k?f[k]:'');
  let cur=curG;if(dlv)cur=7;
- h+=`<section class="card"><h2>رحلة الأمر <small>أيام العمل بين كل مرحلة واللي بعدها (من غير الخميس والجمعة)</small></h2><div class="jr">${GRP.map(([l],i)=>{const done=i<cur||(i===6&&dlv),c=i===cur&&!dlv;const d=jd[i];let w='';if(d){const to=jd.slice(i+1).find(Boolean)||(c?A:'');if(to&&i<6){const x=wd(d,to);if(x!=null)w=`<span class="jw">${x} يوم</span>`}}
+ h+=`<section class="card"><h2>رحلة الأمر <small>أيام العمل بين كل مرحلة واللي بعدها (من غير الخميس والجمعة)</small></h2><div class="jr">${GRP.map(([l],i)=>{if((f['مش في الدورة']||'').split('|').includes(l))return '';const done=i<cur||(i===6&&dlv),c=i===cur&&!dlv;const d=jd[i];let w='';if(d){const to=jd.slice(i+1).find(Boolean)||(c?A:'');if(to&&i<6){const x=wd(d,to);if(x!=null)w=`<span class="jw">${x} يوم</span>`}}
    return `<div class="jn${done?' done':''}${c?' cur':''}${c&&lateF?' late':''}"><div class="dot">${done?'✓':i+1}</div><div class="jl">${l}</div><div class="jd">${d?fd(d):(done?'—':'')}</div>${w}</div>`}).join('')}</div></section>`;
  GRP.forEach(([,k])=>k&&used.add(k));
  // dates + details
  const DK=['تاريخ الأمر','ميعاد التسليم المطلوب','بداية مخططة','نهاية مخططة','بداية فعلية','نهاية فعلية','تاريخ التسليم','آخر تحديث'];
  const dRows=DK.map(k=>{used.add(k);const v=f[k];return `<tr><th>${k}</th><td class="${k==='ميعاد التسليم المطلوب'&&lateF?'r':''}">${v?esc(fdy(v)):'—'}</td></tr>`}).join('');
- const OK=['نوع الأوردر','ريفيجن التكنيكال','ريفيجن الدروينج','الحالة','المرحلة','حالة الخطة','الأولوية','المسؤول','مدة الإنتاج','أيام التأخير','تأخير الإنتاج','تأخير العميل','نواقص مفتوحة','صاج مفتوح'];
+ const OK=['نوع الأوردر','التصنيف','ريفيجن التكنيكال','ريفيجن الدروينج','الحالة','المرحلة','حالة الخطة','الأولوية','المسؤول','مدة الإنتاج','أيام التأخير','تأخير الإنتاج','تأخير العميل','نواقص مفتوحة','صاج مفتوح'];
  const NOTE=['ملاحظات','آخر ملاحظة (فورم)','ملاحظات الأرشيف'];NOTE.forEach(k=>used.add(k));
  const days=new Set(['مدة الإنتاج','أيام التأخير','تأخير الإنتاج','تأخير العميل']);
  const extra=Object.keys(f).filter(k=>!used.has(k)&&!OK.includes(k));
@@ -524,6 +550,7 @@ function trk(){
 
 function render(){
  if(!D)return;
+ facV();
  const c=D.cards,v=k=>(c[k]||{v:0}).v,bd=D.bydept||{},A=D.asof||'';
  if(dept!=='all'&&!bd[dept])dept='all';
  seg();
@@ -576,13 +603,18 @@ function render(){
  $('next').innerHTML=TB([['العميل / المشروع'],['المرحلة'],HD,['العدد','c']],nb,nn);
  /* الشهر ده قصاد اللي فات، أكبر العملاء، السيلز */
  const X2=(D.more||{})[dept];$('monBox').hidden=$('moreBox').hidden=!X2;
- if(X2){const [m,q]=X2.mon,pc=x=>x.due?Math.round(x.ok/x.due*100):null,cell=(l,a,b,s='')=>{const d=a!=null&&b!=null?a-b:0;return `<div><div class="l">${l}</div><div class="v">${a==null?'—':a+s}</div><div class="p"><span>${MO[q.m-1]}: ${b==null?'—':b+s}</span>${d?`<span class="${d>0?'up':'dn'}">${d>0?'أعلى':'أقل'} بـ ${Math.abs(d)}${s?' نقطة':''}</span>`:''}</div></div>`};
+ if(X2){const [m,q]=X2.mon,pc=x=>x.due?Math.round(x.ok/x.due*100):null,cell=(l,a,b,s='')=>{let d=a!=null&&b!=null?a-b:0;if(d<0&&!s)d=0;/* الشهر لسه ما خلصش: العدد الأقل مش معناه تراجع */return `<div><div class="l">${l}</div><div class="v">${a==null?'—':a+s}</div><div class="p"><span>${MO[q.m-1]}: ${b==null?'—':b+s}</span>${d?`<span class="${d>0?'up':'dn'}">${d>0?'أعلى':'أقل'} بـ ${Math.abs(d)}${s?' نقطة':''}</span>`:''}</div></div>`};
   $('monT').textContent=`${MO[m.m-1]} قصاد ${MO[q.m-1]}`;$('monN').textContent=`${MO[m.m-1]} لحد النهارده، و${MO[q.m-1]} شهر كامل`;
   $('mon').innerHTML=cell('أوامر جديدة',m.newO,q.newO)+cell('أوامر اتسلمت',m.dlvO,q.dlvO)+cell('لوحات اتسلمت',m.dlvP,q.dlvP)+cell('التسليم في الميعاد',pc(m),pc(q),'%');
   const n=(v,r)=>`<td class="c${v?'':' z'}">${v?(r?`<b class="r">${v}</b>`:v):'—'}</td>`,R2=x=>`<tr><td><div class="who">${esc(x.n)}</div></td>${n(x.orders)}<td class="c"><span class="q">${x.qty}</span></td>${n(x.open)}${n(x.late,1)}${n(x.dlv)}</tr>`,H2=f=>[[f],['الأوامر','c'],['اللوحات','c'],['شغال','c'],['متأخر','c'],['اتسلم','c']];
   $('cliN').textContent=X2.cn>X2.clients.length?`أكبر ${X2.clients.length} من ${X2.cn} بعدد اللوحات`:'مرتبين بعدد اللوحات';$('cli').innerHTML=TB(H2('العميل'),X2.clients.map(R2).join(''),6);
-  $('salN').textContent=X2.nos?`${am(X2.nos)} من غير سيلز`:'مرتبين بعدد اللوحات';$('sal').innerHTML=TB(H2('السيلز'),X2.sales.map(R2).join(''),6)}
- const NW=(D.newest||[]).filter(inD);
+  const sl=X2.sales.some(x=>x.orders);$('salBox').hidden=!sl;$('moreBox').classList.toggle('one1',!sl);$('salN').textContent=X2.nos?`${am(X2.nos)} من غير سيلز`:'مرتبين بعدد اللوحات';$('sal').innerHTML=TB(H2('السيلز'),X2.sales.map(R2).join(''),6)}
+ /* اللي جاي: متوقع يتأخر، والجاهز ومستني العميل. الجدول الفاضي بيختفي */
+  const EX=(D.exp||[]).filter(inD),RY=(D.ready||[]).filter(inD),dy=n=>n===1?'يوم':n===2?'يومين':n+(n<11?' أيام':' يوم'),mx=6;$('aheadBox').hidden=!EX.length&&!RY.length;$('aheadBox').classList.toggle('one1',!EX.length||!RY.length);$('expBox').hidden=!EX.length;$('rdyBox').hidden=!RY.length;
+  $('expN').textContent=EX.length>mx?`أكتر ${mx} من ${EX.length}`:am(EX.length)+' · الميعاد لسه ما جاش';$('exp').innerHTML=TB([['العميل / المشروع'],['المرحلة'],['موعد التسليم','c'],['متوقع يجهز','c'],['التأخير','c']],EX.slice(0,mx).map(r=>TR(r,ST(r)+`<td class="c">${DD(r.due)}</td><td class="c">${DD(r.fin)}</td><td class="c"><span class="pill r">${dy(r.over)}</span></td>`)).join(''),5);
+  $('rdyN').textContent=`${am(RY.length)} · ${RY.reduce((s,r)=>s+r.qty-r.got,0)} لوحة`;$('rdy').innerHTML=TB([['العميل / المشروع'],['العدد','c'],['جاهز من','c'],['موعد التسليم','c'],['مستني','c']],RY.slice(0,mx).map(r=>TR(r,`<td class="c">${Q(r.qty-r.got)}</td><td class="c">${DD(r.since)}</td><td class="c">${DD(r.due)}</td><td class="c"><span class="pill ${r.days>5?'r':'a'}">${r.days?dy(r.days):'أقل من يوم'}</span></td>`)).join(''),5);
+  const CL=(D.cls||{})[dept];$('clsBox').hidden=!CL||!CL.q;if(CL&&CL.q){$('clsN').textContent=`أوامر آخر 12 شهر · ${CL.q} لوحة`;$('cls').innerHTML=CL.t.map(([t,q,e,s])=>`<div><b>${esc(t)}</b><div class="v">${q} <small>لوحة · ${Math.round(q/CL.q*100)}%</small></div><div class="cbr"><i style="width:${q?e/q*100:0}%"></i><i style="width:${q?s/q*100:0}%"></i></div><p><span><i></i>EPM ${e}</span>${t==='Flush Mounted'?'':`<span><i></i>Schneider ${s}</span>`}</p></div>`).join('')}
+  const NW=(D.newest||[]).filter(inD);
  $('newest').innerHTML=TB([['العميل / المشروع'],['المرحلة'],HD,['العدد','c'],['تاريخ الأمر','c']],NW.map(r=>TR(r,ST(r)+DP(r)+`<td class="c">${Q(r.qty)}</td><td class="c">${DD(r.date)}</td>`)).join(''),all?5:4);
  const DV=(D.delivered||[]).filter(inD);
  $('delivered').innerHTML=TB([['العميل / المشروع'],HD,['العدد','c'],['تاريخ التسليم','c']],DV.map(r=>TR(r,DP(r)+`<td class="c">${Q(r.qty)}</td><td class="c">${DD(r.dlv)}</td>`)).join(''),all?4:3);
